@@ -25,7 +25,7 @@ namespace SapphireBootWPF
             InitializeComponent();
 
             if(Properties.Settings.Default.WebServerUrl != "https://default")
-                lobbyTextBox.Text = Properties.Settings.Default.WebServerUrl;
+                lobbyTextBox.Text = WebServerUrlHelper.Normalize( Properties.Settings.Default.WebServerUrl );
 
             gamePathTextBox.Text = Properties.Settings.Default.ClientPath;
             launchParamsTextBox.Text = Properties.Settings.Default.LaunchParams;
@@ -65,7 +65,7 @@ namespace SapphireBootWPF
                 {
                     try
                     {
-                        client.DownloadString(lobbyTextBox.Text);
+                        client.DownloadString( WebServerUrlHelper.Normalize( lobbyTextBox.Text ) );
 
                         errorLabel.Foreground = Brushes.Green;
                         errorLabel.Content = "Connection successful.";
@@ -88,7 +88,9 @@ namespace SapphireBootWPF
 
             //uiTaskFactory.StartNew(() =>
             //{
-            Properties.Settings.Default.WebServerUrl = lobbyTextBox.Text;
+            var webServerUrl = WebServerUrlHelper.Normalize( lobbyTextBox.Text );
+
+            Properties.Settings.Default.WebServerUrl = webServerUrl;
             Properties.Settings.Default.ClientPath = gamePathTextBox.Text;
             Properties.Settings.Default.LaunchParams = launchParamsTextBox.Text;
             Properties.Settings.Default.ExpansionLevel = expansionLevelComboBox.SelectedIndex;
@@ -99,7 +101,7 @@ namespace SapphireBootWPF
             Properties.Settings.Default.Reload( );
             //});
 
-            MainWindow mainwindow = new MainWindow( );
+            MainWindow mainwindow = new MainWindow( webServerUrl );
             mainwindow.Left = this.Left;
             mainwindow.Top = this.Top;
             mainwindow.Show( );

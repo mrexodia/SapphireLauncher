@@ -14,7 +14,7 @@ namespace SapphireBootWPF
 
             try
             {
-                frontierUrl = new Uri( Properties.Settings.Default.WebServerUrl );
+                frontierUrl = new Uri( WebServerUrlHelper.Normalize( Properties.Settings.Default.WebServerUrl ) );
             }
             // don't really care if it's invalid format/argumentnull exceptions
             catch( Exception ex )

@@ -11,6 +11,11 @@ namespace SapphireBootWPF
 	public partial class MainWindow : Window
     {
         public MainWindow()
+            : this( null )
+        {
+        }
+
+        public MainWindow( string webServerUrl )
         {
             InitializeComponent( );
 
@@ -25,8 +30,11 @@ namespace SapphireBootWPF
                 CamelCaseJavascriptNames = false
             } );
 
+            var initialUrl = string.IsNullOrWhiteSpace( webServerUrl )
+                ? Properties.Settings.Default.WebServerUrl
+                : webServerUrl;
 
-            webBrowser.Address = Properties.Settings.Default.WebServerUrl;
+            webBrowser.Address = WebServerUrlHelper.Normalize( initialUrl );
 
             webBrowser.Focus();
         }

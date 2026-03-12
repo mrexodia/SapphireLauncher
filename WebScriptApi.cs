@@ -5,6 +5,26 @@ using System.Windows.Forms;
 
 namespace SapphireBootWPF
 {
+    internal static class WebServerUrlHelper
+    {
+        public static string Normalize( string url )
+        {
+            if ( string.IsNullOrWhiteSpace( url ) )
+            {
+                return url;
+            }
+
+            url = url.Trim();
+
+            if ( !url.Contains( "://" ) )
+            {
+                url = $"http://{url}";
+            }
+
+            return url;
+        }
+    }
+
     public class WebScriptApi
     {
         private MainWindow window;
@@ -47,13 +67,13 @@ namespace SapphireBootWPF
 
         public void SaveWebServerUrl( string url )
         {
-            Properties.Settings.Default.WebServerUrl = url;
+            Properties.Settings.Default.WebServerUrl = WebServerUrlHelper.Normalize( url );
             Properties.Settings.Default.Save();
         }
 
         public void Navigate( string url )
         {
-            window.webBrowser.Address = url;
+            window.webBrowser.Address = WebServerUrlHelper.Normalize( url );
         }
 
         public void SwitchWindows()
